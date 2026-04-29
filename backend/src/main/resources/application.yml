@@ -27,7 +27,7 @@ mybatis-plus:
       logic-not-delete-value: 0
 
 jwt:
-  secret: secondhand-secret-key-2024
+  secret: secondhand-system-jwt-secret-key-2024-very-secure-and-long-enough-key-32chars-plus
   expiration: 86400000
   header: Authorization
   prefix: Bearer

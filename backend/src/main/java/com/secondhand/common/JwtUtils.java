@@ -2,6 +2,8 @@ package com.secondhand.common;
 
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -14,6 +16,8 @@ import java.util.Map;
 @Component
 public class JwtUtils {
 
+    private static final Logger logger = LoggerFactory.getLogger(JwtUtils.class);
+
     @Value("${jwt.secret}")
     private String secret;
 
@@ -25,6 +29,13 @@ public class JwtUtils {
 
     private SecretKey getSecretKey() {
         byte[] keyBytes = secret.getBytes(StandardCharsets.UTF_8);
+        int keyBits = keyBytes.length * 8;
+        
+        if (keyBits < 256) {
+            logger.warn("JWT密钥长度不足256位（当前: {}位），使用自动生成的安全密钥", keyBits);
+            return Keys.secretKeyFor(SignatureAlgorithm.HS256);
+        }
+        
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
